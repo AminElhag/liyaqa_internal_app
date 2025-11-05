@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.liyaqa.liyaqa_internal_app.core.presentation.BaseViewModel
 import com.liyaqa.liyaqa_internal_app.core.presentation.UiEvent
 import com.liyaqa.liyaqa_internal_app.core.presentation.UiState
+import com.liyaqa.liyaqa_internal_app.features.audit.data.dto.toDomain
 import com.liyaqa.liyaqa_internal_app.features.audit.domain.model.AuditLog
 import com.liyaqa.liyaqa_internal_app.features.audit.domain.usecase.GetAuditLogsUseCase
 import kotlinx.coroutines.launch

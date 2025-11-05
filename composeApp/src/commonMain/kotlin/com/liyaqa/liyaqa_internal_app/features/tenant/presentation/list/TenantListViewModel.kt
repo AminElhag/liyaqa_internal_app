@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.liyaqa.liyaqa_internal_app.core.presentation.BaseViewModel
 import com.liyaqa.liyaqa_internal_app.core.presentation.UiEvent
 import com.liyaqa.liyaqa_internal_app.core.presentation.UiState
+import com.liyaqa.liyaqa_internal_app.features.tenant.data.dto.toDomain
 import com.liyaqa.liyaqa_internal_app.features.tenant.domain.model.Tenant
 import com.liyaqa.liyaqa_internal_app.features.tenant.domain.model.TenantStatus
 import com.liyaqa.liyaqa_internal_app.features.tenant.domain.usecase.DeleteTenantUseCase

@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.liyaqa.liyaqa_internal_app.core.presentation.BaseViewModel
 import com.liyaqa.liyaqa_internal_app.core.presentation.UiEvent
 import com.liyaqa.liyaqa_internal_app.core.presentation.UiState
+import com.liyaqa.liyaqa_internal_app.features.employee.data.dto.toDomain
 import com.liyaqa.liyaqa_internal_app.features.employee.domain.model.Employee
 import com.liyaqa.liyaqa_internal_app.features.employee.domain.model.EmployeeStatus
 import com.liyaqa.liyaqa_internal_app.features.employee.domain.usecase.DeleteEmployeeUseCase
