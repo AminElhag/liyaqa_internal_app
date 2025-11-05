@@ -14,7 +14,8 @@ object AppModules {
         networkModule,
         authModule,
         employeeModule,
+        tenantModule,
         // Add more feature modules here as they are created
-        // e.g., tenantModule, facilityModule, etc.
+        // e.g., facilityModule, auditModule, etc.
     )
 }
