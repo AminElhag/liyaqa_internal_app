@@ -2,6 +2,7 @@ package com.liyaqa.liyaqa_internal_app.core.di
 
 import com.liyaqa.liyaqa_internal_app.features.facility.data.repository.FacilityRepository
 import com.liyaqa.liyaqa_internal_app.features.facility.domain.usecase.*
+import com.liyaqa.liyaqa_internal_app.features.facility.presentation.detail.FacilityDetailViewModel
 import com.liyaqa.liyaqa_internal_app.features.facility.presentation.list.FacilityListViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -14,4 +15,5 @@ val facilityModule = module {
     factory { DeleteFacilityUseCase(get()) }
     factory { GetBranchesUseCase(get()) }
     viewModel { FacilityListViewModel(get(), get()) }
+    viewModel { parameters -> FacilityDetailViewModel(get(), parameters.get()) }
 }

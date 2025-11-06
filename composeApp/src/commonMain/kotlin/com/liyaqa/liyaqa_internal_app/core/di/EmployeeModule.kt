@@ -5,6 +5,7 @@ import com.liyaqa.liyaqa_internal_app.features.employee.domain.usecase.CreateEmp
 import com.liyaqa.liyaqa_internal_app.features.employee.domain.usecase.DeleteEmployeeUseCase
 import com.liyaqa.liyaqa_internal_app.features.employee.domain.usecase.GetEmployeeByIdUseCase
 import com.liyaqa.liyaqa_internal_app.features.employee.domain.usecase.GetEmployeesUseCase
+import com.liyaqa.liyaqa_internal_app.features.employee.presentation.detail.EmployeeDetailViewModel
 import com.liyaqa.liyaqa_internal_app.features.employee.presentation.list.EmployeeListViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -25,4 +26,5 @@ val employeeModule = module {
 
     // ViewModels
     viewModel { EmployeeListViewModel(get(), get()) }
+    viewModel { parameters -> EmployeeDetailViewModel(get(), parameters.get()) }
 }
