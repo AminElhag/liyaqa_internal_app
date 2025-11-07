@@ -298,8 +298,8 @@ private fun EmployeeCard(
                         colors = AssistChipDefaults.assistChipColors(
                             containerColor = when (employee.status) {
                                 EmployeeStatus.ACTIVE -> MaterialTheme.colorScheme.primaryContainer
-                                EmployeeStatus.INACTIVE -> MaterialTheme.colorScheme.surfaceVariant
                                 EmployeeStatus.SUSPENDED -> MaterialTheme.colorScheme.errorContainer
+                                EmployeeStatus.TERMINATED -> MaterialTheme.colorScheme.surfaceVariant
                             }
                         )
                     )

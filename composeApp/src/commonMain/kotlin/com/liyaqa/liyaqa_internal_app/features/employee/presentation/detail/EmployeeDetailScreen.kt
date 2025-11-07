@@ -244,8 +244,8 @@ private fun StatusCard(employee: Employee) {
         colors = CardDefaults.cardColors(
             containerColor = when (employee.status) {
                 EmployeeStatus.ACTIVE -> MaterialTheme.colorScheme.primaryContainer
-                EmployeeStatus.INACTIVE -> MaterialTheme.colorScheme.surfaceVariant
                 EmployeeStatus.SUSPENDED -> MaterialTheme.colorScheme.errorContainer
+                EmployeeStatus.TERMINATED -> MaterialTheme.colorScheme.surfaceVariant
             }
         ),
         modifier = Modifier.fillMaxWidth()
@@ -270,8 +270,8 @@ private fun StatusCard(employee: Employee) {
             Icon(
                 when (employee.status) {
                     EmployeeStatus.ACTIVE -> Icons.Default.Check
-                    EmployeeStatus.INACTIVE -> Icons.Default.Close
                     EmployeeStatus.SUSPENDED -> Icons.Default.Warning
+                    EmployeeStatus.TERMINATED -> Icons.Default.Close
                 },
                 contentDescription = null,
                 modifier = Modifier.size(40.dp)

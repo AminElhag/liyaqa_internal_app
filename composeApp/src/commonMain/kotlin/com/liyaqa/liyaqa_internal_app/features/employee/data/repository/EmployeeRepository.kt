@@ -92,9 +92,9 @@ class EmployeeRepository(
         id: String,
         groupIds: List<String>
     ): Result<Employee> {
-        return when (val result = post<EmployeeDto, AssignGroupsRequest>(
+        return when (val result = put<EmployeeDto, UpdateGroupsRequest>(
             "$basePath/$id/groups",
-            AssignGroupsRequest(groupIds)
+            UpdateGroupsRequest(groupIds)
         )) {
             is Result.Success -> Result.Success(result.data.toDomain())
             is Result.Error -> Result.Error(result.exception, result.message)

@@ -62,15 +62,10 @@ class TenantFormViewModel(
                             name = tenant.name,
                             contactEmail = tenant.contactEmail,
                             contactPhone = tenant.contactPhone ?: "",
-                            address = tenant.address ?: "",
-                            city = tenant.city ?: "",
-                            state = tenant.state ?: "",
-                            country = tenant.country,
-                            postalCode = tenant.postalCode ?: "",
+                            address = tenant.billingAddress ?: "",
                             subscriptionTier = tenant.subscriptionTier,
                             timezone = tenant.timezone,
-                            locale = tenant.locale,
-                            currency = tenant.currency
+                            locale = tenant.locale
                         )
                     }
                 }
@@ -89,18 +84,15 @@ class TenantFormViewModel(
             setState { copy(isSaving = true, error = null) }
 
             val request = CreateTenantRequest(
+                tenantId = uiState.value.name.lowercase().replace(" ", "_"),
                 name = uiState.value.name,
                 contactEmail = uiState.value.contactEmail,
                 contactPhone = uiState.value.contactPhone.ifBlank { null },
-                address = uiState.value.address.ifBlank { null },
-                city = uiState.value.city.ifBlank { null },
-                state = uiState.value.state.ifBlank { null },
-                country = uiState.value.country,
-                postalCode = uiState.value.postalCode.ifBlank { null },
-                subscriptionTier = uiState.value.subscriptionTier.name,
+                billingEmail = uiState.value.contactEmail,
+                billingAddress = uiState.value.address.ifBlank { null },
+                planTier = uiState.value.subscriptionTier.name,
                 timezone = uiState.value.timezone,
-                locale = uiState.value.locale,
-                currency = uiState.value.currency
+                locale = uiState.value.locale
             )
 
             when (val result = createTenantUseCase(request)) {
@@ -123,10 +115,11 @@ class TenantFormViewModel(
                 name = uiState.value.name,
                 contactEmail = uiState.value.contactEmail,
                 contactPhone = uiState.value.contactPhone.ifBlank { null },
-                address = uiState.value.address.ifBlank { null },
-                city = uiState.value.city.ifBlank { null },
-                state = uiState.value.state.ifBlank { null },
-                postalCode = uiState.value.postalCode.ifBlank { null }
+                billingEmail = uiState.value.contactEmail,
+                billingAddress = uiState.value.address.ifBlank { null },
+                planTier = uiState.value.subscriptionTier.name,
+                timezone = uiState.value.timezone,
+                locale = uiState.value.locale
             )
 
             when (val result = updateTenantUseCase(UpdateTenantUseCase.Params(tenantId, request))) {

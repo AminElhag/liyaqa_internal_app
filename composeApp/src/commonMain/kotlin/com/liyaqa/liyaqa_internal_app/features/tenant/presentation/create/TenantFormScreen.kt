@@ -387,9 +387,10 @@ private fun SubscriptionTierDropdown(
 private fun getTierDescription(tier: SubscriptionTier): String {
     return when (tier) {
         SubscriptionTier.FREE -> "Basic features for small operations"
-        SubscriptionTier.BASIC -> "Enhanced features for growing facilities"
-        SubscriptionTier.PREMIUM -> "Advanced features for established centers"
+        SubscriptionTier.STARTER -> "Enhanced features for growing facilities"
+        SubscriptionTier.PROFESSIONAL -> "Advanced features for established centers"
         SubscriptionTier.ENTERPRISE -> "Full-featured plan for large organizations"
+        SubscriptionTier.CUSTOM -> "Custom plan with tailored features"
     }
 }
 
@@ -399,8 +400,9 @@ private fun getTierDescription(tier: SubscriptionTier): String {
 private fun getTierIcon(tier: SubscriptionTier): androidx.compose.ui.graphics.vector.ImageVector {
     return when (tier) {
         SubscriptionTier.FREE -> Icons.Default.Star
-        SubscriptionTier.BASIC -> Icons.Default.Star
-        SubscriptionTier.PREMIUM -> Icons.Default.Star
+        SubscriptionTier.STARTER -> Icons.Default.Star
+        SubscriptionTier.PROFESSIONAL -> Icons.Default.Star
         SubscriptionTier.ENTERPRISE -> Icons.Default.Star
+        SubscriptionTier.CUSTOM -> Icons.Default.Star
     }
 }

@@ -43,13 +43,6 @@ class CreateEmployeeUseCase(
             )
         }
 
-        if (params.password.length < 8) {
-            return Result.Error(
-                IllegalArgumentException("Password too short"),
-                "Password must be at least 8 characters"
-            )
-        }
-
         return repository.createEmployee(params)
     }
 }

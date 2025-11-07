@@ -142,14 +142,10 @@ class EmployeeFormViewModel(
                 email = uiState.value.email,
                 firstName = uiState.value.firstName,
                 lastName = uiState.value.lastName,
-                password = uiState.value.password,
                 phoneNumber = uiState.value.phoneNumber.ifBlank { null },
-                department = uiState.value.department.ifBlank { null },
-                jobTitle = uiState.value.jobTitle.ifBlank { null },
-                hireDate = uiState.value.hireDate.ifBlank { null },
-                locale = uiState.value.locale,
-                timezone = uiState.value.timezone,
-                groupIds = uiState.value.selectedGroupIds
+                department = uiState.value.department,
+                jobTitle = uiState.value.jobTitle,
+                groupIds = uiState.value.selectedGroupIds.ifEmpty { null }
             )
 
             when (val result = createEmployeeUseCase(request)) {
@@ -173,9 +169,7 @@ class EmployeeFormViewModel(
                 lastName = uiState.value.lastName,
                 phoneNumber = uiState.value.phoneNumber.ifBlank { null },
                 department = uiState.value.department.ifBlank { null },
-                jobTitle = uiState.value.jobTitle.ifBlank { null },
-                locale = uiState.value.locale,
-                timezone = uiState.value.timezone
+                jobTitle = uiState.value.jobTitle.ifBlank { null }
             )
 
             when (val result = updateEmployeeUseCase(UpdateEmployeeUseCase.Params(employeeId, request))) {
@@ -236,17 +230,6 @@ class EmployeeFormViewModel(
         if (state.lastName.isBlank()) {
             setState { copy(lastNameError = "Last name is required") }
             isValid = false
-        }
-
-        // Password validation (only for create mode)
-        if (!isEditMode) {
-            if (state.password.isBlank()) {
-                setState { copy(passwordError = "Password is required") }
-                isValid = false
-            } else if (state.password.length < 8) {
-                setState { copy(passwordError = "Password must be at least 8 characters") }
-                isValid = false
-            }
         }
 
         return isValid

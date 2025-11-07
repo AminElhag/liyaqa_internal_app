@@ -107,18 +107,14 @@ private fun TenantDetailContent(
             }
         }
 
-        // Address Information
-        if (tenant.address != null || tenant.city != null) {
-            InfoSection(
-                title = "Address",
-                icon = Icons.Default.Place
-            ) {
-                tenant.address?.let { InfoRow(label = "Street", value = it) }
-                tenant.city?.let { InfoRow(label = "City", value = it) }
-                tenant.state?.let { InfoRow(label = "State", value = it) }
-                InfoRow(label = "Country", value = tenant.country)
-                tenant.postalCode?.let { InfoRow(label = "Postal Code", value = it) }
-            }
+        // Billing Information
+        InfoSection(
+            title = "Billing",
+            icon = Icons.Default.Place
+        ) {
+            InfoRow(label = "Billing Email", value = tenant.billingEmail)
+            tenant.billingAddress?.let { InfoRow(label = "Billing Address", value = it) }
+            tenant.taxId?.let { InfoRow(label = "Tax ID", value = it) }
         }
 
         // Subscription Information
@@ -128,46 +124,22 @@ private fun TenantDetailContent(
         ) {
             InfoRow(label = "Plan Tier", value = tenant.subscriptionTier.name)
             InfoRow(label = "Status", value = tenant.subscriptionStatus.name)
-            InfoRow(label = "Start Date", value = tenant.subscriptionStartDate)
-            tenant.subscriptionEndDate?.let {
-                InfoRow(label = "End Date", value = it)
+            tenant.contractStartDate?.let {
+                InfoRow(label = "Contract Start Date", value = it)
+            }
+            tenant.contractEndDate?.let {
+                InfoRow(label = "Contract End Date", value = it)
             }
         }
 
-        // Limits & Quotas
-        InfoSection(
-            title = "Limits & Quotas",
-            icon = Icons.Default.DateRange
-        ) {
-            InfoRow(label = "Max Facilities", value = tenant.maxFacilities.toString())
-            InfoRow(label = "Max Employees", value = tenant.maxEmployees.toString())
-            InfoRow(label = "Max Members", value = tenant.maxMembers.toString())
-        }
-
-        // Features
-        if (tenant.features.isNotEmpty()) {
+        // Multi-tenancy Information
+        if (tenant.subdomain != null || tenant.tenantUrl != null) {
             InfoSection(
-                title = "Features",
-                icon = Icons.Default.Check
+                title = "Multi-tenancy",
+                icon = Icons.Default.Language
             ) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    tenant.features.forEach { feature ->
-                        AssistChip(
-                            onClick = {},
-                            label = { Text(feature) },
-                            leadingIcon = {
-                                Icon(
-                                    Icons.Default.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        )
-                    }
-                }
+                tenant.subdomain?.let { InfoRow(label = "Subdomain", value = it) }
+                tenant.tenantUrl?.let { InfoRow(label = "Tenant URL", value = it) }
             }
         }
 
@@ -178,7 +150,6 @@ private fun TenantDetailContent(
         ) {
             InfoRow(label = "Timezone", value = tenant.timezone)
             InfoRow(label = "Locale", value = tenant.locale)
-            InfoRow(label = "Currency", value = tenant.currency)
         }
 
         // Timestamps
@@ -187,7 +158,12 @@ private fun TenantDetailContent(
             icon = Icons.Default.DateRange
         ) {
             InfoRow(label = "Created", value = tenant.createdAt)
-            InfoRow(label = "Last Updated", value = tenant.updatedAt)
+            tenant.updatedAt?.let {
+                InfoRow(label = "Last Updated", value = it)
+            }
+            tenant.createdByName?.let {
+                InfoRow(label = "Created By", value = it)
+            }
         }
     }
 }
@@ -199,8 +175,8 @@ private fun StatusCard(tenant: Tenant) {
             containerColor = when (tenant.status) {
                 TenantStatus.ACTIVE -> MaterialTheme.colorScheme.primaryContainer
                 TenantStatus.SUSPENDED -> MaterialTheme.colorScheme.errorContainer
-                TenantStatus.TRIAL -> MaterialTheme.colorScheme.tertiaryContainer
-                else -> MaterialTheme.colorScheme.surfaceVariant
+                TenantStatus.PENDING_ACTIVATION -> MaterialTheme.colorScheme.tertiaryContainer
+                TenantStatus.TERMINATED -> MaterialTheme.colorScheme.surfaceVariant
             }
         ),
         modifier = Modifier.fillMaxWidth()
@@ -226,8 +202,8 @@ private fun StatusCard(tenant: Tenant) {
                 when (tenant.status) {
                     TenantStatus.ACTIVE -> Icons.Default.Check
                     TenantStatus.SUSPENDED -> Icons.Default.Warning
-                    TenantStatus.TRIAL -> Icons.Default.Info
-                    else -> Icons.Default.Info
+                    TenantStatus.PENDING_ACTIVATION -> Icons.Default.Info
+                    TenantStatus.TERMINATED -> Icons.Default.Close
                 },
                 contentDescription = null,
                 modifier = Modifier.size(40.dp)
