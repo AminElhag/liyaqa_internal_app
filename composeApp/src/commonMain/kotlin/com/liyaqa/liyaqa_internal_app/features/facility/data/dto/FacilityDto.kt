@@ -61,6 +61,16 @@ data class CreateFacilityRequest(
 )
 
 @Serializable
+data class UpdateFacilityRequest(
+    val name: String? = null,
+    val description: String? = null,
+    val contactEmail: String? = null,
+    val contactPhone: String? = null,
+    val website: String? = null,
+    val status: String? = null
+)
+
+@Serializable
 data class FacilityPageResponse(
     val content: List<FacilityDto>,
     val totalElements: Long,

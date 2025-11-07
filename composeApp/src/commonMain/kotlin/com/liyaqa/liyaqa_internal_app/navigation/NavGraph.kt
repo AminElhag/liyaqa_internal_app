@@ -12,15 +12,21 @@ import com.liyaqa.liyaqa_internal_app.features.auth.presentation.login.LoginScre
 import com.liyaqa.liyaqa_internal_app.features.auth.presentation.login.LoginViewModel
 import com.liyaqa.liyaqa_internal_app.features.audit.presentation.list.AuditLogListScreen
 import com.liyaqa.liyaqa_internal_app.features.audit.presentation.list.AuditLogListViewModel
+import com.liyaqa.liyaqa_internal_app.features.employee.presentation.create.EmployeeFormScreen
+import com.liyaqa.liyaqa_internal_app.features.employee.presentation.create.EmployeeFormViewModel
 import com.liyaqa.liyaqa_internal_app.features.employee.presentation.detail.EmployeeDetailScreen
 import com.liyaqa.liyaqa_internal_app.features.employee.presentation.detail.EmployeeDetailViewModel
 import com.liyaqa.liyaqa_internal_app.features.employee.presentation.list.EmployeeListScreen
 import com.liyaqa.liyaqa_internal_app.features.employee.presentation.list.EmployeeListViewModel
+import com.liyaqa.liyaqa_internal_app.features.facility.presentation.create.FacilityFormScreen
+import com.liyaqa.liyaqa_internal_app.features.facility.presentation.create.FacilityFormViewModel
 import com.liyaqa.liyaqa_internal_app.features.facility.presentation.detail.FacilityDetailScreen
 import com.liyaqa.liyaqa_internal_app.features.facility.presentation.detail.FacilityDetailViewModel
 import com.liyaqa.liyaqa_internal_app.features.facility.presentation.list.FacilityListScreen
 import com.liyaqa.liyaqa_internal_app.features.facility.presentation.list.FacilityListViewModel
 import com.liyaqa.liyaqa_internal_app.features.home.presentation.HomeScreen
+import com.liyaqa.liyaqa_internal_app.features.tenant.presentation.create.TenantFormScreen
+import com.liyaqa.liyaqa_internal_app.features.tenant.presentation.create.TenantFormViewModel
 import com.liyaqa.liyaqa_internal_app.features.tenant.presentation.detail.TenantDetailScreen
 import com.liyaqa.liyaqa_internal_app.features.tenant.presentation.detail.TenantDetailViewModel
 import com.liyaqa.liyaqa_internal_app.features.tenant.presentation.list.TenantListScreen
@@ -117,13 +123,32 @@ fun NavGraph(
                 viewModel = viewModel,
                 onNavigateBack = { navController.navigateUp() },
                 onNavigateToEdit = { id ->
-                    // TODO: Navigate to edit screen when implemented
+                    navController.navigate(Screen.EmployeeEdit.createRoute(id))
                 }
             )
         }
 
         composable(route = Screen.EmployeeCreate.route) {
-            // TODO: EmployeeCreateScreen
+            val viewModel: EmployeeFormViewModel = koinViewModel { parametersOf(null) }
+            EmployeeFormScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable(
+            route = Screen.EmployeeEdit.route,
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { navBackStackEntry ->
+            val employeeId = navBackStackEntry.destination.route
+                ?.substringAfterLast("/")
+                ?.removeSuffix("/edit")
+                ?: return@composable
+            val viewModel: EmployeeFormViewModel = koinViewModel { parametersOf(employeeId) }
+            EmployeeFormScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.navigateUp() }
+            )
         }
 
         // Tenant Detail
@@ -140,13 +165,32 @@ fun NavGraph(
                 viewModel = viewModel,
                 onNavigateBack = { navController.navigateUp() },
                 onNavigateToEdit = { id ->
-                    // TODO: Navigate to edit screen when implemented
+                    navController.navigate(Screen.TenantEdit.createRoute(id))
                 }
             )
         }
 
         composable(route = Screen.TenantCreate.route) {
-            // TODO: TenantCreateScreen
+            val viewModel: TenantFormViewModel = koinViewModel { parametersOf(null) }
+            TenantFormScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable(
+            route = Screen.TenantEdit.route,
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { navBackStackEntry ->
+            val tenantId = navBackStackEntry.destination.route
+                ?.substringAfterLast("/")
+                ?.removeSuffix("/edit")
+                ?: return@composable
+            val viewModel: TenantFormViewModel = koinViewModel { parametersOf(tenantId) }
+            TenantFormScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.navigateUp() }
+            )
         }
 
         // Facility Detail
@@ -163,13 +207,32 @@ fun NavGraph(
                 viewModel = viewModel,
                 onNavigateBack = { navController.navigateUp() },
                 onNavigateToEdit = { id ->
-                    // TODO: Navigate to edit screen when implemented
+                    navController.navigate(Screen.FacilityEdit.createRoute(id))
                 }
             )
         }
 
         composable(route = Screen.FacilityCreate.route) {
-            // TODO: FacilityCreateScreen
+            val viewModel: FacilityFormViewModel = koinViewModel { parametersOf(null) }
+            FacilityFormScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.navigateUp() }
+            )
+        }
+
+        composable(
+            route = Screen.FacilityEdit.route,
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { navBackStackEntry ->
+            val facilityId = navBackStackEntry.destination.route
+                ?.substringAfterLast("/")
+                ?.removeSuffix("/edit")
+                ?: return@composable
+            val viewModel: FacilityFormViewModel = koinViewModel { parametersOf(facilityId) }
+            FacilityFormScreen(
+                viewModel = viewModel,
+                onNavigateBack = { navController.navigateUp() }
+            )
         }
 
         composable(route = Screen.Settings.route) {
