@@ -9,57 +9,106 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class TenantDto(
     val id: String,
+    val tenantId: String,
     val name: String,
-    val slug: String,
+    val status: String,
+    val subscriptionStatus: String,
+    val planTier: String,
+
+    // Contact
     val contactEmail: String,
     val contactPhone: String? = null,
-    val address: String? = null,
-    val city: String? = null,
-    val state: String? = null,
-    val country: String,
-    val postalCode: String? = null,
-    val status: String,
-    val subscriptionTier: String,
-    val subscriptionStatus: String,
-    val subscriptionStartDate: String,
-    val subscriptionEndDate: String? = null,
-    val maxFacilities: Int,
-    val maxEmployees: Int,
-    val maxMembers: Int,
-    val features: List<String> = emptyList(),
+    val contactPerson: String? = null,
+
+    // Billing
+    val billingEmail: String,
+    val billingAddress: String? = null,
+    val taxId: String? = null,
+
+    // Multi-tenancy
+    val subdomain: String? = null,
+    val tenantUrl: String? = null,
+
+    // Contract
+    val contractStartDate: String? = null,
+    val contractEndDate: String? = null,
+    val termsAcceptedAt: String? = null,
+    val termsVersion: String? = null,
+
+    // Metadata
+    val description: String? = null,
+    val facilityType: String? = null,
     val timezone: String,
     val locale: String,
-    val currency: String,
+
+    // Status tracking
+    val suspendedAt: String? = null,
+    val suspensionReason: String? = null,
+
+    // Audit
     val createdAt: String,
-    val updatedAt: String
+    val updatedAt: String? = null,
+    val createdByName: String? = null
 )
 
 @Serializable
 data class CreateTenantRequest(
+    val tenantId: String,
     val name: String,
+
+    // Contact Information
     val contactEmail: String,
     val contactPhone: String? = null,
-    val address: String? = null,
-    val city: String? = null,
-    val state: String? = null,
-    val country: String,
-    val postalCode: String? = null,
-    val subscriptionTier: String,
+    val contactPerson: String? = null,
+
+    // Billing Information
+    val billingEmail: String,
+    val billingAddress: String? = null,
+    val taxId: String? = null,
+
+    // Subscription
+    val planTier: String = "FREE",
+
+    // Multi-tenancy
+    val subdomain: String? = null,
+
+    // Contract
+    val contractStartDate: String? = null,
+    val contractEndDate: String? = null,
+
+    // Additional Info
+    val description: String? = null,
+    val facilityType: String? = null,
     val timezone: String = "UTC",
-    val locale: String = "en_US",
-    val currency: String = "USD"
+    val locale: String = "en_US"
 )
 
 @Serializable
 data class UpdateTenantRequest(
     val name: String? = null,
+
+    // Contact Information
     val contactEmail: String? = null,
     val contactPhone: String? = null,
-    val address: String? = null,
-    val city: String? = null,
-    val state: String? = null,
-    val postalCode: String? = null,
-    val status: String? = null
+    val contactPerson: String? = null,
+
+    // Billing Information
+    val billingEmail: String? = null,
+    val billingAddress: String? = null,
+    val taxId: String? = null,
+
+    // Subscription
+    val planTier: String? = null,
+
+    // Contract
+    val contractStartDate: String? = null,
+    val contractEndDate: String? = null,
+
+    // Additional Info
+    val description: String? = null,
+    val facilityType: String? = null,
+    val timezone: String? = null,
+    val locale: String? = null
 )
 
 @Serializable
@@ -76,28 +125,45 @@ data class TenantPageResponse(
 fun TenantDto.toDomain(): Tenant {
     return Tenant(
         id = id,
+        tenantId = tenantId,
         name = name,
-        slug = slug,
+        status = TenantStatus.valueOf(status),
+        subscriptionStatus = SubscriptionStatus.valueOf(subscriptionStatus),
+        planTier = SubscriptionTier.valueOf(planTier),
+
+        // Contact
         contactEmail = contactEmail,
         contactPhone = contactPhone,
-        address = address,
-        city = city,
-        state = state,
-        country = country,
-        postalCode = postalCode,
-        status = TenantStatus.valueOf(status),
-        subscriptionTier = SubscriptionTier.valueOf(subscriptionTier),
-        subscriptionStatus = SubscriptionStatus.valueOf(subscriptionStatus),
-        subscriptionStartDate = subscriptionStartDate,
-        subscriptionEndDate = subscriptionEndDate,
-        maxFacilities = maxFacilities,
-        maxEmployees = maxEmployees,
-        maxMembers = maxMembers,
-        features = features,
+        contactPerson = contactPerson,
+
+        // Billing
+        billingEmail = billingEmail,
+        billingAddress = billingAddress,
+        taxId = taxId,
+
+        // Multi-tenancy
+        subdomain = subdomain,
+        tenantUrl = tenantUrl,
+
+        // Contract
+        contractStartDate = contractStartDate,
+        contractEndDate = contractEndDate,
+        termsAcceptedAt = termsAcceptedAt,
+        termsVersion = termsVersion,
+
+        // Metadata
+        description = description,
+        facilityType = facilityType,
         timezone = timezone,
         locale = locale,
-        currency = currency,
+
+        // Status tracking
+        suspendedAt = suspendedAt,
+        suspensionReason = suspensionReason,
+
+        // Audit
         createdAt = createdAt,
-        updatedAt = updatedAt
+        updatedAt = updatedAt,
+        createdByName = createdByName
     )
 }
