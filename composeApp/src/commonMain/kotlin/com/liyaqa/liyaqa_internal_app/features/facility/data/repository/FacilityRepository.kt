@@ -39,6 +39,14 @@ class FacilityRepository(httpClient: HttpClient) : BaseRepository(httpClient) {
         }
     }
 
+    suspend fun updateFacility(id: String, request: UpdateFacilityRequest): Result<Facility> {
+        return when (val result = put<FacilityDto, UpdateFacilityRequest>("$basePath/$id", request)) {
+            is Result.Success -> Result.Success(result.data.toDomain())
+            is Result.Error -> Result.Error(result.exception, result.message)
+            is Result.Loading -> Result.Loading
+        }
+    }
+
     suspend fun deleteFacility(id: String): Result<Unit> {
         return delete("$basePath/$id")
     }

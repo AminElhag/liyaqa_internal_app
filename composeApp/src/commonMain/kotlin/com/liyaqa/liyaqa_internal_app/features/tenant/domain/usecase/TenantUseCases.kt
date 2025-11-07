@@ -3,6 +3,7 @@ package com.liyaqa.liyaqa_internal_app.features.tenant.domain.usecase
 import com.liyaqa.liyaqa_internal_app.core.domain.BaseUseCase
 import com.liyaqa.liyaqa_internal_app.core.domain.Result
 import com.liyaqa.liyaqa_internal_app.features.tenant.data.dto.CreateTenantRequest
+import com.liyaqa.liyaqa_internal_app.features.tenant.data.dto.UpdateTenantRequest
 import com.liyaqa.liyaqa_internal_app.features.tenant.data.dto.TenantPageResponse
 import com.liyaqa.liyaqa_internal_app.features.tenant.data.repository.TenantRepository
 import com.liyaqa.liyaqa_internal_app.features.tenant.domain.model.Tenant
@@ -44,6 +45,19 @@ class CreateTenantUseCase(
             return Result.Error(IllegalArgumentException("Invalid email"), "Please enter a valid email")
         }
         return repository.createTenant(params)
+    }
+}
+
+class UpdateTenantUseCase(
+    private val repository: TenantRepository
+) : BaseUseCase<UpdateTenantUseCase.Params, Tenant>() {
+    data class Params(val id: String, val request: UpdateTenantRequest)
+
+    override suspend fun execute(params: Params): Result<Tenant> {
+        if (params.id.isBlank()) {
+            return Result.Error(IllegalArgumentException("Tenant ID cannot be empty"), "Invalid tenant ID")
+        }
+        return repository.updateTenant(params.id, params.request)
     }
 }
 

@@ -3,6 +3,7 @@ package com.liyaqa.liyaqa_internal_app.features.facility.domain.usecase
 import com.liyaqa.liyaqa_internal_app.core.domain.BaseUseCase
 import com.liyaqa.liyaqa_internal_app.core.domain.Result
 import com.liyaqa.liyaqa_internal_app.features.facility.data.dto.CreateFacilityRequest
+import com.liyaqa.liyaqa_internal_app.features.facility.data.dto.UpdateFacilityRequest
 import com.liyaqa.liyaqa_internal_app.features.facility.data.dto.FacilityPageResponse
 import com.liyaqa.liyaqa_internal_app.features.facility.data.repository.FacilityRepository
 import com.liyaqa.liyaqa_internal_app.features.facility.domain.model.Facility
@@ -46,6 +47,19 @@ class CreateFacilityUseCase(
             return Result.Error(IllegalArgumentException("Invalid email"), "Please enter a valid email")
         }
         return repository.createFacility(params)
+    }
+}
+
+class UpdateFacilityUseCase(
+    private val repository: FacilityRepository
+) : BaseUseCase<UpdateFacilityUseCase.Params, Facility>() {
+    data class Params(val id: String, val request: UpdateFacilityRequest)
+
+    override suspend fun execute(params: Params): Result<Facility> {
+        if (params.id.isBlank()) {
+            return Result.Error(IllegalArgumentException("Facility ID cannot be empty"), "Invalid facility ID")
+        }
+        return repository.updateFacility(params.id, params.request)
     }
 }
 
