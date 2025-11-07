@@ -29,7 +29,7 @@ class AuthRepository(
         )) {
             is Result.Success -> {
                 Result.Success(
-                    Pair(result.data.user.toDomain(), result.data.token)
+                    Pair(result.data.toDomain(), result.data.accessToken)
                 )
             }
             is Result.Error -> Result.Error(result.exception, result.message)

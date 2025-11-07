@@ -7,28 +7,25 @@ import com.liyaqa.liyaqa_internal_app.features.employee.domain.model.Permission
 import kotlinx.serialization.Serializable
 
 /**
- * Employee DTO for API responses
+ * Employee DTO for API responses matching backend's EmployeeResponse
  */
 @Serializable
 data class EmployeeDto(
     val id: String,
-    val email: String,
     val firstName: String,
     val lastName: String,
-    val employeeNumber: String,
-    val phoneNumber: String? = null,
+    val fullName: String,
+    val email: String,
+    val employeeNumber: String? = null,
     val status: String,
-    val isSystemAccount: Boolean = false,
-    val locale: String = "en_US",
-    val timezone: String = "UTC",
-    val department: String? = null,
-    val jobTitle: String? = null,
-    val hireDate: String? = null,
+    val department: String,
+    val jobTitle: String,
+    val phoneNumber: String? = null,
     val groups: List<EmployeeGroupDto> = emptyList(),
     val permissions: List<String> = emptyList(),
     val lastLoginAt: String? = null,
     val failedLoginAttempts: Int = 0,
-    val lockedUntil: String? = null,
+    val mustChangePassword: Boolean = false,
     val createdAt: String,
     val updatedAt: String
 )
@@ -45,43 +42,37 @@ data class EmployeeGroupDto(
 )
 
 /**
- * Create employee request DTO
+ * Create employee request DTO matching backend structure
  */
 @Serializable
 data class CreateEmployeeRequest(
-    val email: String,
     val firstName: String,
     val lastName: String,
-    val password: String,
+    val email: String,
+    val department: String,
+    val jobTitle: String,
     val phoneNumber: String? = null,
-    val department: String? = null,
-    val jobTitle: String? = null,
-    val hireDate: String? = null,
-    val locale: String = "en_US",
-    val timezone: String = "UTC",
-    val groupIds: List<String> = emptyList()
+    val groupIds: List<String>? = null
 )
 
 /**
- * Update employee request DTO
+ * Update employee request DTO matching backend structure
  */
 @Serializable
 data class UpdateEmployeeRequest(
     val firstName: String? = null,
     val lastName: String? = null,
-    val phoneNumber: String? = null,
     val department: String? = null,
     val jobTitle: String? = null,
-    val locale: String? = null,
-    val timezone: String? = null,
+    val phoneNumber: String? = null,
     val status: String? = null
 )
 
 /**
- * Assign groups request DTO
+ * Update groups request DTO (backend uses PUT /employees/{id}/groups)
  */
 @Serializable
-data class AssignGroupsRequest(
+data class UpdateGroupsRequest(
     val groupIds: List<String>
 )
 
@@ -107,22 +98,22 @@ fun EmployeeDto.toDomain(): Employee {
         email = email,
         firstName = firstName,
         lastName = lastName,
-        employeeNumber = employeeNumber,
+        employeeNumber = employeeNumber ?: "",
         phoneNumber = phoneNumber,
         status = EmployeeStatus.valueOf(status),
-        isSystemAccount = isSystemAccount,
-        locale = locale,
-        timezone = timezone,
+        isSystemAccount = false, // Not provided by backend, default to false
+        locale = "en_US", // Not provided by backend, default to en_US
+        timezone = "UTC", // Not provided by backend, default to UTC
         department = department,
         jobTitle = jobTitle,
-        hireDate = hireDate,
+        hireDate = null, // Not provided by backend
         groups = groups.map { it.toDomain() },
         permissions = permissions.mapNotNull {
             try { Permission.valueOf(it) } catch (e: Exception) { null }
         },
         lastLoginAt = lastLoginAt,
         failedLoginAttempts = failedLoginAttempts,
-        lockedUntil = lockedUntil,
+        lockedUntil = null, // Backend doesn't have lockedUntil in response
         createdAt = createdAt,
         updatedAt = updatedAt
     )

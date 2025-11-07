@@ -17,15 +17,33 @@ data class LoginRequest(
  */
 @Serializable
 data class LoginResponse(
-    val token: String,
+    val accessToken: String,
     val refreshToken: String? = null,
-    val user: UserDto
+    val tokenType: String = "Bearer",
+    val expiresIn: Long,
+    val requiresPasswordChange: Boolean = false,
+    val requires2FA: Boolean = false,
+    val employee: EmployeeBasicDto?
 )
 
 /**
- * User DTO matching backend's structure
+ * Basic employee DTO for authentication response
  */
 @Serializable
+data class EmployeeBasicDto(
+    val id: String,
+    val fullName: String,
+    val email: String,
+    val department: String,
+    val jobTitle: String,
+    val status: String
+)
+
+/**
+ * User DTO matching backend's structure (deprecated - use EmployeeBasicDto)
+ */
+@Serializable
+@Deprecated("Use EmployeeBasicDto instead")
 data class UserDto(
     val id: String,
     val email: String,
@@ -37,8 +55,29 @@ data class UserDto(
 )
 
 /**
- * Extension to map DTO to domain model
+ * Extension to map EmployeeBasicDto to domain User model
  */
+fun EmployeeBasicDto.toDomain(): User {
+    // Parse fullName into firstName and lastName
+    val nameParts = fullName.split(" ", limit = 2)
+    val firstName = nameParts.getOrNull(0) ?: ""
+    val lastName = nameParts.getOrNull(1) ?: ""
+
+    return User(
+        id = id,
+        email = email,
+        firstName = firstName,
+        lastName = lastName,
+        role = jobTitle, // Using jobTitle as role
+        permissions = emptyList(), // Permissions will be loaded from full employee data
+        tenantId = null
+    )
+}
+
+/**
+ * Extension to map DTO to domain model (deprecated)
+ */
+@Deprecated("Use EmployeeBasicDto instead")
 fun UserDto.toDomain(): User {
     return User(
         id = id,
@@ -54,4 +93,12 @@ fun UserDto.toDomain(): User {
 /**
  * Extension to map LoginResponse to domain model
  */
-fun LoginResponse.toDomain() = user.toDomain()
+fun LoginResponse.toDomain() = employee?.toDomain() ?: User(
+    id = "",
+    email = "",
+    firstName = "",
+    lastName = "",
+    role = "",
+    permissions = emptyList(),
+    tenantId = null
+)
